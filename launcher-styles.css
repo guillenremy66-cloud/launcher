@@ -1,0 +1,111 @@
+/* Styles spécifiques au Launcher Blackwars52 */
+/* Ces styles doivent être importés avec les styles globaux de l'application */
+
+/* Variables CSS pour le launcher */
+:root {
+  /* Couleurs Blackwars52 */
+  --bw-bg: #0A0A0A;
+  --bw-surface: #111318;
+  --bw-ink: #E5E7EB;
+  --bw-blue: #4CC9F0;
+  --bw-ice: #A8D8FF;
+  --bw-gold: #D4AF37;
+  --bw-amber: #E8B66A;
+  --bw-success: #22C55E;
+  --bw-danger: #EF4444;
+  --bw-warning: #F59E0B;
+  
+  /* Couleurs chaudes pour l'ambiance taverne */
+  --bw-flame: #FF6B35;
+  --bw-ember: #CC4125;
+  --bw-copper: #B87333;
+  --bw-bronze: #CD7F32;
+  --bw-warm-surface: #1A1611;
+  --bw-warm-bg: #0F0D08;
+}
+
+/* Effets de lueur pour le launcher */
+.warm-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+}
+
+.ice-glow {
+  box-shadow: 0 0 20px rgba(168, 216, 255, 0.3), 0 0 40px rgba(168, 216, 255, 0.1);
+}
+
+/* Animations spécifiques au launcher */
+@keyframes launcherPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes launcherShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Classes utilitaires pour le launcher */
+.launcher-animate-pulse {
+  animation: launcherPulse 2s ease-in-out infinite;
+}
+
+.launcher-shimmer {
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: launcherShimmer 2s ease-in-out infinite;
+}
+
+/* Responsive pour le launcher */
+@media (max-width: 1800px) {
+  .launcher-container {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 1600px) {
+  .launcher-container {
+    transform: scale(0.8);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 1400px) {
+  .launcher-container {
+    transform: scale(0.7);
+    transform-origin: center;
+  }
+}
+
+/* Optimisations pour les performances */
+.launcher-gpu-accelerated {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* États de focus pour l'accessibilité */
+.launcher-focus:focus-visible {
+  outline: 2px solid var(--bw-gold);
+  outline-offset: 4px;
+  transition: outline-offset 0.2s ease;
+}
+
+/* Transitions fluides */
+.launcher-transition {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.launcher-transition-bounce {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}

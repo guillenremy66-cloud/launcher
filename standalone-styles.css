@@ -1,0 +1,237 @@
+/* ===== BLACKWARS52 LAUNCHER - STYLES AUTONOMES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* Variables CSS autonomes pour le launcher */
+:root {
+  /* Blackwars52 Design Tokens */
+  --bw-bg: #0A0A0A;
+  --bw-surface: #111318;
+  --bw-ink: #E5E7EB;
+  --bw-blue: #4CC9F0;
+  --bw-ice: #A8D8FF;
+  --bw-gold: #D4AF37;
+  --bw-amber: #E8B66A;
+  --bw-success: #22C55E;
+  --bw-danger: #EF4444;
+  --bw-warning: #F59E0B;
+  --bw-flame: #FF6B35;
+  --bw-ember: #CC4125;
+  --bw-copper: #B87333;
+  --bw-bronze: #CD7F32;
+  
+  /* Shadcn compatible variables */
+  --background: var(--bw-bg);
+  --foreground: var(--bw-ink);
+  --card: var(--bw-surface);
+  --card-foreground: var(--bw-ink);
+  --primary: var(--bw-gold);
+  --primary-foreground: var(--bw-bg);
+  --secondary: var(--bw-blue);
+  --secondary-foreground: var(--bw-bg);
+  --muted: rgba(229, 231, 235, 0.1);
+  --muted-foreground: rgba(229, 231, 235, 0.6);
+  --border: rgba(229, 231, 235, 0.1);
+  --input: var(--bw-surface);
+  --ring: var(--bw-blue);
+  --radius: 0.75rem;
+}
+
+/* Base reset pour le launcher */
+.launcher-standalone {
+  font-family: 'Montserrat', sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+}
+
+.launcher-standalone * {
+  box-sizing: border-box;
+}
+
+/* Effets de lueur Blackwars52 */
+.warm-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+}
+
+.ice-glow {
+  box-shadow: 0 0 20px rgba(168, 216, 255, 0.3), 0 0 40px rgba(168, 216, 255, 0.1);
+}
+
+/* Animations spécifiques au launcher */
+@keyframes launcherPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.launcher-animate-pulse {
+  animation: launcherPulse 2s ease-in-out infinite;
+}
+
+/* Optimisations GPU */
+.launcher-gpu-accelerated {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Transitions fluides */
+.launcher-transition {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.launcher-transition-bounce {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* États de focus */
+.launcher-focus:focus-visible {
+  outline: 2px solid var(--bw-gold);
+  outline-offset: 4px;
+  transition: outline-offset 0.2s ease;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ===== RESPONSIVE OPTIMIZATIONS ===== */
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .launcher-container {
+    transform: none !important;
+    margin: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+  }
+  
+  .launcher-animate-pulse {
+    animation-duration: 4s !important;
+    opacity: 0.4 !important;
+  }
+  
+  .launcher-container h1 {
+    font-size: 0.875rem !important;
+  }
+  
+  .launcher-container h3 {
+    font-size: 0.75rem !important;
+  }
+  
+  .launcher-container .bg-gradient-to-br {
+    background: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-to)) !important;
+  }
+  
+  .launcher-transition {
+    transition-duration: 0.2s !important;
+  }
+  
+  .launcher-transition-bounce {
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease !important;
+  }
+  
+  /* Réduire les effets hover sur touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    .launcher-container .hover\:scale-105:hover {
+      transform: none !important;
+    }
+    
+    .launcher-container .hover\:bg-\[var\(--bw-gold\)\]\/10:hover {
+      background-color: rgba(212, 175, 55, 0.05) !important;
+    }
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .launcher-container {
+    font-size: 14px !important;
+  }
+  
+  .launcher-container .animate-pulse {
+    animation: none !important;
+  }
+  
+  .launcher-container .grid-cols-2 {
+    gap: 0.5rem !important;
+  }
+  
+  .launcher-container .p-6 {
+    padding: 1rem !important;
+  }
+  
+  .launcher-container .p-5 {
+    padding: 0.75rem !important;
+  }
+  
+  .launcher-container .p-3 {
+    padding: 0.5rem !important;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+  .launcher-container {
+    height: 100vh !important;
+  }
+  
+  .launcher-container .w-\[420px\] {
+    width: 250px !important;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .launcher-container {
+    width: 95vw !important;
+    height: 95vh !important;
+    margin: 2.5vh auto !important;
+  }
+  
+  .launcher-container .w-\[420px\] {
+    width: 320px !important;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .launcher-container * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .launcher-container {
+    border: 2px solid var(--bw-gold) !important;
+  }
+  
+  .launcher-container .border-\[var\(--bw-gold\)\]\/20,
+  .launcher-container .border-\[var\(--bw-gold\)\]\/30,
+  .launcher-container .border-\[var\(--bw-gold\)\]\/40 {
+    border-color: var(--bw-gold) !important;
+  }
+}
